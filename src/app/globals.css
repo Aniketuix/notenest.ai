@@ -1,26 +1,194 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light Mode Tokens (Figma 1:3) */
+  --bg-primary: #f9f9f9;
+  --bg-secondary: #ffffff;
+  --bg-primary-hover: #fafafa;
+  --bg-secondary-hover: #f1f1f1;
+  --border-primary: #e5e5e5;
+  --border-secondary: #e9e9e9;
+  --border-disabled: #f1f1f1;
+  --text-primary: #000000;
+  --text-secondary: #2d2d2d;
+  --text-tertiary: #575757;
+  --text-light: #ffffff;
+  --icon-primary: #111111;
+  --icon-secondary: #373737;
+
+  /* Brand & Accent */
+  --primary-25: #eff6ff;
+  --primary-50: #dceaff;
+  --primary-200: #b3d2ff;
+  --primary-300: #80b4ff;
+  --primary-400: #5494f4;
+  --primary-500: #2475ed;
+  --primary-600: #185ac4;
+  --primary-900: #142e5a;
+  --primary-950: #101f3c;
+  --button-primary: #2475ed;
+
+  /* Semantic & Badge Tokens (Light) */
+  --badge-pink: #ff4ffc;
+  --badge-pink-shade: #ffedff;
+  --badge-pink-border: #ffb9fe;
+  --badge-blue: #148be7;
+  --badge-blue-shade: #e8f3fd;
+  --badge-blue-border: #a1d1f5;
+  --badge-yellow: #ffb844;
+  --badge-yellow-shade: #fff8ec;
+  --badge-yellow-border: #ffe3b4;
+  --badge-success: #46a983;
+  --badge-success-shade: #edf6f3;
+  --badge-success-border: #b5ddcd;
+  --badge-red: #c63435;
+  --badge-red-shade: #f9ebeb;
+  --badge-red-border: #e8aeae;
+  --badge-orange: #f57c23;
+  --badge-orange-shade: #fef2e9;
+  --badge-orange-border: #fbcba7;
+  --badge-purple: #b651f5;
+  --badge-purple-shade: #f6ebfe;
+  --badge-purple-border: #e4befb;
+  --badge-black: #000000;
+  --badge-black-shade: #f9f9f9;
+  --badge-black-border: #e9e9e9;
+
+  /* Topbar & Glass AI Bar */
+  --topbar-bg: #0d1422;
+  --topbar-input-bg: #1b2230;
+  --topbar-input-border: #303745;
+  --topbar-btn-border: #323846;
+  --sidebar-active-from: #f4f2f0;
+  --sidebar-active-to: #eff6ff;
+  --sidebar-active-border: #f2f0ed;
+  --card-shadow: 0px 1px 2px 0px rgba(82, 88, 102, 0.06);
+  --surface-elevated-shadow: 0px 8px 24px -4px rgba(13, 20, 34, 0.08);
+}
+
+html.dark {
+  /* Dark Mode Tokens (Figma 1:4) */
+  --bg-primary: #05060f;
+  --bg-secondary: #13141f;
+  --bg-primary-hover: #0a0c18;
+  --bg-secondary-hover: #1a1b2b;
+  --border-primary: #181922;
+  --border-secondary: #1a1c2c;
+  --border-disabled: #27283a;
+  --text-primary: #ffffff;
+  --text-secondary: #c4c7cf;
+  --text-tertiary: #cdcdd8;
+  --text-light: #ffffff;
+  --icon-primary: #ffffff;
+  --icon-secondary: #b8bdc7;
+  --button-primary: #2475ed;
+
+  /* Semantic & Badge Tokens (Dark) */
+  --badge-pink: #f472f2;
+  --badge-pink-shade: #381038;
+  --badge-pink-border: #7d207c;
+  --badge-blue: #5298ff;
+  --badge-blue-shade: #062a45;
+  --badge-blue-border: #0c538b;
+  --badge-yellow: #ffb844;
+  --badge-yellow-shade: #49320e;
+  --badge-yellow-border: #76541b;
+  --badge-success: #46a983;
+  --badge-success-shade: #0e221a;
+  --badge-success-border: #1c4434;
+  --badge-red: #f87171;
+  --badge-red-shade: #280a0b;
+  --badge-red-border: #631d20;
+  --badge-orange: #f7964f;
+  --badge-orange-shade: #311907;
+  --badge-orange-border: #62320e;
+  --badge-purple: #c87cf8;
+  --badge-purple-shade: #210731;
+  --badge-purple-border: #52147a;
+  --badge-black: #fafafa;
+  --badge-black-shade: #1c1d2c;
+  --badge-black-border: #32344a;
+
+  --topbar-bg: #05060f;
+  --topbar-input-bg: #13141f;
+  --topbar-input-border: #27283a;
+  --topbar-btn-border: #27283a;
+  --sidebar-active-from: #1b2234;
+  --sidebar-active-to: #151b2b;
+  --sidebar-active-border: #27283a;
+  --card-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.35);
+  --surface-elevated-shadow: 0px 12px 32px -4px rgba(0, 0, 0, 0.55);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 136, 154, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 136, 154, 0.45);
+}
+
+/* Figma dark glass button inset highlight */
+.btn-dark-glow {
+  background: #000000;
+  color: #ffffff;
+  box-shadow:
+    inset -2px 0px 4px 0px rgba(255, 255, 255, 0.2),
+    inset 2px 0px 4px 0px rgba(255, 255, 255, 0.2),
+    inset 0px -6px 8px 0px rgba(255, 255, 255, 0.2),
+    0px 3px 4px 0px rgba(0, 0, 0, 0.16);
+}
+
+.btn-primary-gradient {
+  background: linear-gradient(180deg, #3b88f6 0%, #2475ed 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0px 1px 0px rgba(255, 255, 255, 0.35),
+    0px 2px 6px rgba(36, 117, 237, 0.32);
+}
+
+.btn-primary-gradient:hover {
+  background: linear-gradient(180deg, #4b94fa 0%, #1d6be0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
